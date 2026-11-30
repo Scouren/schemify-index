@@ -46,7 +46,7 @@ release 0.2.0 url https://github.com/acme/netcount/releases/download/v0.2.0/netc
 ```
 
 - The file is named after its `entry`. `publisher` is your GitHub org or user, lowercase.
-- `categories`: one to four of `sizing simulation layout interop verification docs agent pdk`
+- `categories`: one to four of `sizing simulation layout interop verification docs agent pdk version-control`
   (plugins) or `dark light high-contrast vscode` (themes).
 - Every URL is `https://`. Every file but the README and the changelog carries its sha256.
 - Releases newest first, at most 8. A plugin release is its `.wasm` (`url`); a theme release

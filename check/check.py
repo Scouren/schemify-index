@@ -36,8 +36,8 @@ LINE_MAX = 512
 TEXT_MAX = 64 << 10
 ICON_MAX, BANNER_MAX, SHOT_MAX = 64 << 10, 512 << 10, 1 << 20
 ICON_PX = 256
-CATEGORIES = ("sizing simulation layout interop verification docs agent pdk dark light "
-              "high-contrast vscode").split()
+CATEGORIES = ("sizing simulation layout interop verification docs agent pdk version-control "
+              "dark light high-contrast vscode").split()
 KINDS = ("plugin", "theme", "tool", "pdk", "skill")
 INCLUDES = ("canvas", "chrome", "waves", "docs")
 VARIANTS = ("dark", "light", "high-contrast")
