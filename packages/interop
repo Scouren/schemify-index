@@ -1,0 +1,15 @@
+entry interop
+publisher scouren
+kind plugin
+license MIT
+categories interop
+summary Moves designs between Schemify and Cadence Virtuoso or xschem, with a report of everything that does not cross one to one.
+readme https://raw.githubusercontent.com/Scouren/Interoperate/v0.1.0/README.md
+changelog https://raw.githubusercontent.com/Scouren/Interoperate/v0.1.0/CHANGELOG.md
+release 0.1.0 url https://github.com/Scouren/Interoperate/releases/download/v0.1.0/interop.wasm a0ac81952c097d8267dff00b76d2baa119a934410df6facf9826649c5b4e8c75
+asset 2037517 2026-11-15
+grant read_project Reads the cells and benches it exports to Virtuoso or xschem
+grant write_project Writes the cells, benches and reports an import makes
+grant read:ANALOG_ROOT Reads xschem libraries under ANALOG_ROOT during an xschem import
+grant read:XSCHEM_LIBRARY Reads xschem symbol libraries under XSCHEM_LIBRARY during an xschem import
+grant read:PDK_ROOT Reads a PDK's xschem symbols and models under PDK_ROOT during an xschem import
