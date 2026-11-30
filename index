@@ -1,0 +1,57 @@
+schemify-index 1
+serial 1
+published 2026-11-30
+expires 2026-12-14
+entry interop
+publisher scouren
+kind plugin
+license MIT
+categories interop
+summary Moves designs between Schemify and Cadence Virtuoso or xschem, and runs the PDK store's ciel, import, export and remote-kit steps, with a report of everything that does not cross one to one.
+readme https://scouren.github.io/schemify-index/media/07164e0ce7da43da46982abe07a44a380588560e94075e3105bf74ca0eecfb74
+changelog https://scouren.github.io/schemify-index/media/db038645393b70ea034c12ec5f007c55d4c71b9c7585a05bb01c6f8f83e74c49
+release 0.2.0 git https://github.com/Scouren/Interoperate 937c0c74542e7b1d4b96b4dacde9d9262f4f0e68
+grant read_project Reads the cells and benches it exports to Virtuoso or xschem
+grant write_project Writes the cells, benches and reports an import or export makes
+grant network Runs ciel to list and download PDK versions, and ssh to a Virtuoso or PDK host you name
+grant read:HOME Finds ciel's private environment, its cache and your ssh configuration
+grant read:XDG_DATA_HOME Finds ciel's private environment under the data directory
+grant read:XDG_CACHE_HOME Finds ciel's cache
+grant read:SSH_AUTH_SOCK Lets ssh use your agent when it reaches a host you name
+grant read:SSL_CERT_FILE Lets downloads verify certificates where your system keeps them
+grant read:SSL_CERT_DIR Lets downloads verify certificates where your system keeps them
+grant read:HTTPS_PROXY Lets downloads use your proxy
+grant read:HTTP_PROXY Lets downloads use your proxy
+grant read:VIRTUOSO Names the virtuoso program started on the Virtuoso host
+grant read:SFY_CADENCE_ENV Names the environment script the Virtuoso host sources
+grant read:CDS_LIC_FILE Names the Cadence license the Virtuoso host uses
+grant read:PDK_ROOT Reads a PDK's xschem symbols and models under PDK_ROOT
+grant read:XSCHEM_LIBRARY Reads xschem symbol libraries under XSCHEM_LIBRARY during an xschem import
+entry schemify-themes
+publisher scouren
+kind plugin
+license MIT
+categories dark light high-contrast
+summary 15 themes with 115 colour schemes from spicetify's catalogue; pick one from View, Themes.
+readme
+changelog https://scouren.github.io/schemify-index/media/1fcb32433947de4952841466f3b17c2dc7d1e52920666ba8ba47f4fb396b3bf2
+release 0.1.0 git https://github.com/Scouren/Schemify-Themes ce5f1baba02aa91f08841a3a2a0c48f26cf12d95
+entry version-control
+publisher scouren
+kind plugin
+license MIT
+categories version-control
+summary Source control pane, change marks in the Explorer, diffs and blame for git, Jujutsu, Mercurial, Subversion and Perforce.
+readme https://scouren.github.io/schemify-index/media/d9418e4638cf13d9af5ce2496523e4f7cf308103fc60c6226f7a34b8d3b03d81
+changelog https://scouren.github.io/schemify-index/media/edc48e70d1c35d892c737a298102b2401467e5d9e9f1eb1840522e75ab44a0b3
+release 0.1.0 git https://github.com/Scouren/Version-Control 7e02486978764984744dbb40adbe4a52b3f96e93
+grant spawn:jj Runs jj to read a Jujutsu project's status, diffs and history
+grant spawn:git Runs git to read a git project's status, diffs and history, and git config for the merge driver
+grant spawn:hg Runs hg to read a Mercurial project's status, diffs and history
+grant spawn:svn Runs svn to read a Subversion project's status, diffs and history
+grant spawn:p4 Runs p4 to read a Perforce workspace's status, diffs and history
+grant read_project Reads the design files it compares with their last committed version
+grant write_project Writes the blame file under .schemify and the merge-driver lines in .gitattributes
+grant commands Adds the Source control commands: show, refresh, diff, git.setup, vcs.show and vcs.annotate
+key 1
+signature ce8c3bfd8c8d86cad8a82bbfb619c555d88507a9b1d74fde9dee3e3281182ed943281549a5e908f633f1fba07f4af16241a6017cc502de063c9b1c139e31e50b
