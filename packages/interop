@@ -4,9 +4,9 @@ kind plugin
 license MIT
 categories interop
 summary Moves designs between Schemify and Cadence Virtuoso or xschem, and runs the PDK store's ciel, import, export and remote-kit steps, with a report of everything that does not cross one to one.
-readme https://raw.githubusercontent.com/Scouren/Interoperate/7198037f7a7f77ebbe4f5e2f8b15aa8dd4ab3ed6/README.md
-changelog https://raw.githubusercontent.com/Scouren/Interoperate/7198037f7a7f77ebbe4f5e2f8b15aa8dd4ab3ed6/CHANGELOG.md
-release 0.2.0 git https://github.com/Scouren/Interoperate 7198037f7a7f77ebbe4f5e2f8b15aa8dd4ab3ed6
+readme https://raw.githubusercontent.com/Scouren/Interoperate/937c0c74542e7b1d4b96b4dacde9d9262f4f0e68/README.md
+changelog https://raw.githubusercontent.com/Scouren/Interoperate/937c0c74542e7b1d4b96b4dacde9d9262f4f0e68/CHANGELOG.md
+release 0.2.0 git https://github.com/Scouren/Interoperate 937c0c74542e7b1d4b96b4dacde9d9262f4f0e68
 grant read_project Reads the cells and benches it exports to Virtuoso or xschem
 grant write_project Writes the cells, benches and reports an import or export makes
 grant network Runs ciel to list and download PDK versions, and ssh to a Virtuoso or PDK host you name
@@ -23,10 +23,3 @@ grant read:SFY_CADENCE_ENV Names the environment script the Virtuoso host source
 grant read:CDS_LIC_FILE Names the Cadence license the Virtuoso host uses
 grant read:PDK_ROOT Reads a PDK's xschem symbols and models under PDK_ROOT
 grant read:XSCHEM_LIBRARY Reads xschem symbol libraries under XSCHEM_LIBRARY during an xschem import
-release 0.1.0 url https://github.com/Scouren/Interoperate/releases/download/v0.1.0/interop.wasm a0ac81952c097d8267dff00b76d2baa119a934410df6facf9826649c5b4e8c75
-asset 2037517 2026-11-15
-grant read_project Reads the cells and benches it exports to Virtuoso or xschem
-grant write_project Writes the cells, benches and reports an import makes
-grant read:ANALOG_ROOT Reads xschem libraries under ANALOG_ROOT during an xschem import
-grant read:XSCHEM_LIBRARY Reads xschem symbol libraries under XSCHEM_LIBRARY during an xschem import
-grant read:PDK_ROOT Reads a PDK's xschem symbols and models under PDK_ROOT during an xschem import
