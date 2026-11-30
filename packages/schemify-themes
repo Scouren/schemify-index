@@ -1,0 +1,9 @@
+entry schemify-themes
+publisher scouren
+kind plugin
+license MIT
+categories dark light high-contrast
+summary 15 themes with 115 colour schemes from spicetify's catalogue; pick one from View, Themes.
+readme
+changelog https://raw.githubusercontent.com/Scouren/Schemify-Themes/ce5f1baba02aa91f08841a3a2a0c48f26cf12d95/CHANGELOG.md
+release 0.1.0 git https://github.com/Scouren/Schemify-Themes ce5f1baba02aa91f08841a3a2a0c48f26cf12d95
