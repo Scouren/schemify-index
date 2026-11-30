@@ -4,8 +4,25 @@ kind plugin
 license MIT
 categories interop
 summary Moves designs between Schemify and Cadence Virtuoso or xschem, with a report of everything that does not cross one to one.
-readme https://raw.githubusercontent.com/Scouren/Interoperate/v0.1.0/README.md
-changelog https://raw.githubusercontent.com/Scouren/Interoperate/v0.1.0/CHANGELOG.md
+readme https://raw.githubusercontent.com/Scouren/Interoperate/492dbe91a195d68f16aea7e75ee09fb50c3a5828/README.md
+changelog https://raw.githubusercontent.com/Scouren/Interoperate/492dbe91a195d68f16aea7e75ee09fb50c3a5828/CHANGELOG.md
+release 0.2.0 git https://github.com/Scouren/Interoperate 492dbe91a195d68f16aea7e75ee09fb50c3a5828
+grant read_project Reads the cells and benches it exports to Virtuoso or xschem
+grant write_project Writes the cells, benches and reports an import or export makes
+grant network Fetches PDKs with ciel and talks to a Virtuoso host over ssh
+grant read:XSCHEM_LIBRARY Reads xschem symbol libraries under XSCHEM_LIBRARY during an xschem import
+grant read:PDK_ROOT Reads a PDK's xschem symbols and models under PDK_ROOT
+grant read:HOME Finds the user's ssh configuration and the home of its private ciel environment
+grant read:XDG_DATA_HOME Finds where its private ciel environment and PDKs are kept
+grant read:XDG_CACHE_HOME Finds its download cache
+grant read:SSL_CERT_FILE Passes the certificate file to the PDK downloads
+grant read:SSL_CERT_DIR Passes the certificate directory to the PDK downloads
+grant read:HTTPS_PROXY Passes the proxy setting to the PDK downloads
+grant read:HTTP_PROXY Passes the proxy setting to the PDK downloads
+grant read:SSH_AUTH_SOCK Lets ssh use the user's agent to reach the Virtuoso host
+grant read:VIRTUOSO Finds the Virtuoso program on the host setting
+grant read:SFY_CADENCE_ENV Reads the Cadence environment script setting for Virtuoso runs
+grant read:CDS_LIC_FILE Passes the Cadence licence setting to Virtuoso
 release 0.1.0 url https://github.com/Scouren/Interoperate/releases/download/v0.1.0/interop.wasm a0ac81952c097d8267dff00b76d2baa119a934410df6facf9826649c5b4e8c75
 asset 2037517 2026-11-15
 grant read_project Reads the cells and benches it exports to Virtuoso or xschem
