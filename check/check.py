@@ -123,6 +123,20 @@ def media(v):
     return {"url": u, "sha256": h} if url(u) and sha(h) else None
 
 
+def builds(l):
+    """A release's `build <os>-<arch> <url> <sha256>` lines: each platform once, at most 16."""
+    out = {}
+    while l.peek("build"):
+        w = l.field("build").split(" ")
+        os_, _, arch = w[0].partition("-")
+        ok = len(w) == 3 and os_ in ("linux", "macos", "windows") and url(w[1]) and sha(w[2])
+        ok = ok and arch in ("x86_64", "x86_64_v3", "x86_64_v4", "aarch64")
+        if not ok or w[0] in out or len(out) == 16:
+            raise Bad(l.line, "build")
+        out[w[0]] = (w[1], w[2])
+    return out
+
+
 def parse_entry(lines):
     """One entry block at the cursor, as the app's reader parses it."""
     l = lines
@@ -171,6 +185,13 @@ def parse_entry(lines):
         if len(rels) == 8 or (rels and rels[-1]["version"] <= version(w[0])):
             raise Bad(l.line, "releases newest first")
         r = {"version": version(w[0]), "how": w[1], "url": w[2], "pin": w[3], "grants": [], "tools": [], "line": l.line}
+        r["builds"], r["source"] = builds(l), None
+        if l.peek("source"):
+            w = l.field("source").split(" ")
+            need = lambda n: word(n, 64, lambda c: c.isascii() and (c.isalnum() or c in "-_+."))
+            if not (2 <= len(w) <= 18 and url(w[0]) and sha(w[1]) and all(need(n) for n in w[2:])):
+                raise Bad(l.line, "source")
+            r["source"] = (w[0], w[1])
         if l.peek("asset"):
             a = l.field("asset").partition(" ")
             if not (a[0].isdigit() and a[0].isascii() and not a[0].startswith("0") and int(a[0]) < 2**32 and day(a[2])):
@@ -178,7 +199,7 @@ def parse_entry(lines):
         while l.peek("grant"):
             g, _, reason = l.field("grant").partition(" ")
             fresh = all(x[0] != g for x in r["grants"])
-            if not (_ and word(g, 128, lambda c: "!" <= c <= "~") and len(reason) <= LINE_MAX and fresh and len(r["grants"]) < 16):
+            if not (_ and word(g, 128, lambda c: "!" <= c <= "~") and len(reason) <= LINE_MAX and fresh and len(r["grants"]) < 32):
                 raise Bad(l.line, "grant")
             r["grants"].append((g, reason))
         while l.peek("tool"):
@@ -250,6 +271,23 @@ def shown(l, e):
         if not ok:
             raise Bad(l.line, "token")
         names.append(n_)
+    facts(l)
+
+
+FACT_KEYS = ("node", "grid", "metals", "lmin", "wmin", "supply", "devices", "corners")
+
+
+def facts(l):
+    """A PDK's `fact <key> <value>` lines: keys in order, each once."""
+    last = -1
+    while l.peek("fact"):
+        key, _, value = l.field("fact").partition(" ")
+        ok = key in FACT_KEYS and FACT_KEYS.index(key) > last and 1 <= len(value) <= LINE_MAX
+        if ok and key not in ("devices", "corners"):
+            ok = any(c in "0123456789" for c in value)
+        if not ok:
+            raise Bad(l.line, "fact")
+        last = FACT_KEYS.index(key)
 
 
 def entry_file(text):
@@ -321,7 +359,18 @@ def check_online(e, errors, flags):
         elif kind == "icon" and (data[12:16] != b"IHDR" or data[16:24] != ICON_PX.to_bytes(4, "big") * 2):
             errors.append(f"icon {m['url']}: not 256 x 256")
     for r in e["releases"]:
-        if r["how"] != "url":
+        pinned = list(r["builds"].values()) + ([r["source"]] if r["source"] else [])
+        if pinned and r["how"] == "url":
+            pinned.append((r["url"], r["pin"]))
+        for u, want in dict.fromkeys(pinned):
+            try:
+                if hashlib.sha256(fetch(u, 1 << 30)).hexdigest() != want:
+                    errors.append(f"archive {u}: sha256 is not the listing's")
+            except Exception as x:
+                errors.append(f"archive {u}: {x}")
+        if pinned:
+            flags.append(f"a native program in {r['line']}: its archives and schemify-build need a read")
+        if r["how"] != "url" or pinned:
             continue
         try:
             data = fetch(r["url"], 64 << 20)

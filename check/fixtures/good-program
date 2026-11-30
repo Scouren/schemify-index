@@ -1,0 +1,14 @@
+entry sim
+publisher scouren
+kind tool
+license Apache-2.0
+categories simulation
+summary A circuit simulator.
+readme
+release 1.2.0 url https://example.org/sim-linux.tar.gz 1111111111111111111111111111111111111111111111111111111111111111
+build linux-x86_64 https://example.org/sim-linux-x86_64.tar.gz 1111111111111111111111111111111111111111111111111111111111111111
+build linux-x86_64_v3 https://example.org/sim-linux-x86_64_v3.tar.gz 2222222222222222222222222222222222222222222222222222222222222222
+build linux-x86_64_v4 https://example.org/sim-linux-x86_64_v4.tar.gz 3333333333333333333333333333333333333333333333333333333333333333
+build macos-aarch64 https://example.org/sim-macos-aarch64.tar.gz 4444444444444444444444444444444444444444444444444444444444444444
+source https://example.org/sim-source.tar.gz 5555555555555555555555555555555555555555555555555555555555555555 cc c++ cmake
+grant spawn:sim Runs it when you simulate

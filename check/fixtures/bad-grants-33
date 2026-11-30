@@ -1,0 +1,41 @@
+entry sim
+publisher scouren
+kind tool
+license Apache-2.0
+categories simulation
+summary A circuit simulator.
+readme
+release 1.2.0 url https://example.org/sim-linux.tar.gz 1111111111111111111111111111111111111111111111111111111111111111
+grant read:V00 Reads it
+grant read:V01 Reads it
+grant read:V02 Reads it
+grant read:V03 Reads it
+grant read:V04 Reads it
+grant read:V05 Reads it
+grant read:V06 Reads it
+grant read:V07 Reads it
+grant read:V08 Reads it
+grant read:V09 Reads it
+grant read:V10 Reads it
+grant read:V11 Reads it
+grant read:V12 Reads it
+grant read:V13 Reads it
+grant read:V14 Reads it
+grant read:V15 Reads it
+grant read:V16 Reads it
+grant read:V17 Reads it
+grant read:V18 Reads it
+grant read:V19 Reads it
+grant read:V20 Reads it
+grant read:V21 Reads it
+grant read:V22 Reads it
+grant read:V23 Reads it
+grant read:V24 Reads it
+grant read:V25 Reads it
+grant read:V26 Reads it
+grant read:V27 Reads it
+grant read:V28 Reads it
+grant read:V29 Reads it
+grant read:V30 Reads it
+grant read:V31 Reads it
+grant read:V32 Reads it
