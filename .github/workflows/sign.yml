@@ -1,0 +1,48 @@
+# Signs and publishes the store index. Started by hand, or twice a month so it never reaches its
+# expiry; either way it waits for the `sign` environment's reviewer, who alone lets the job see the
+# key. Uses no third-party code but GitHub's own checkout, pinned by commit, and the signer, pinned
+# by sha256.
+name: sign
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 1,15 * *"
+permissions: {}
+concurrency:
+  group: sign
+  cancel-in-progress: false
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Scouren/schemify-index'
+    runs-on: ubuntu-24.04
+    environment: sign
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: the listings pass their checks
+        run: python3 check/test_check.py
+      - name: the signer, pinned
+        run: |
+          curl -fsSL --proto '=https' -o "$RUNNER_TEMP/signer" \
+            https://github.com/Scouren/schemify-index/releases/download/signer-1/store_sign
+          echo "e12dba2085e486e71b9da5590e967bbe48c0ec183572710be33b4eb891b5b9e2  $RUNNER_TEMP/signer" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/signer"
+      - name: sign and publish
+        env:
+          STORE_KEY: ${{ secrets.STORE_KEY }}
+        run: SIGNER="$RUNNER_TEMP/signer" sign/publish.sh
+      - name: the site serves it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
+          git fetch -q origin gh-pages && want=$(git show FETCH_HEAD:index | sed -n 2p)
+          for _ in $(seq 40); do
+            got=$(curl -fsS "https://scouren.github.io/schemify-index/index?$RANDOM" | sed -n 2p || true)
+            [ "$got" = "$want" ] && { echo "live: $got"; exit 0; }
+            sleep 15
+          done
+          echo "pushed $want but the site still serves $got" >&2; exit 1
