@@ -27,8 +27,8 @@ jobs:
       - name: the signer, pinned
         run: |
           curl -fsSL --proto '=https' -o "$RUNNER_TEMP/signer" \
-            https://github.com/Scouren/schemify-index/releases/download/signer-1/store_sign
-          echo "e12dba2085e486e71b9da5590e967bbe48c0ec183572710be33b4eb891b5b9e2  $RUNNER_TEMP/signer" | sha256sum -c -
+            https://github.com/Scouren/schemify-index/releases/download/signer-2/store_sign
+          echo "e7936520cf361245113b821350f93ec2052bb20a69c51d97d8d98beaa9b2f910  $RUNNER_TEMP/signer" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/signer"
       - name: sign and publish
         env:
