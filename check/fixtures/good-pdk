@@ -1,0 +1,15 @@
+entry acme-kit
+publisher acme
+kind pdk
+license Apache-2.0
+categories pdk
+summary An open 130 nm kit for the store tests.
+readme
+fact node 130 nm
+fact grid 0.005 um
+fact metals 5
+fact lmin nfet 0.15 um
+fact supply 1.8 V core, 3.3 V IO
+fact devices nfet pfet MIM caps
+fact corners tt ss ff
+release 1.0.0 git https://example.org/acme-kit 0123456789abcdef0123456789abcdef01234567

@@ -4,8 +4,33 @@ kind plugin
 license MIT
 categories version-control
 summary Source control pane, change marks in the Explorer, diffs and blame for git, Jujutsu, Mercurial, Subversion and Perforce.
-readme https://raw.githubusercontent.com/Scouren/Version-Control/7e02486978764984744dbb40adbe4a52b3f96e93/README.md
-changelog https://raw.githubusercontent.com/Scouren/Version-Control/7e02486978764984744dbb40adbe4a52b3f96e93/CHANGELOG.md
+readme https://raw.githubusercontent.com/Scouren/Version-Control/443b050e524c9b0c099542ad2e4ca4c93defa198/README.md
+icon https://raw.githubusercontent.com/Scouren/Version-Control/443b050e524c9b0c099542ad2e4ca4c93defa198/icon.png 0d7b9b9d685430fa0c1ffb650515183e22694220a07991a1c53a2a26a6d8608e
+changelog https://raw.githubusercontent.com/Scouren/Version-Control/443b050e524c9b0c099542ad2e4ca4c93defa198/CHANGELOG.md
+release 0.3.0 git https://github.com/Scouren/Version-Control 443b050e524c9b0c099542ad2e4ca4c93defa198
+grant spawn:jj Runs jj to read a Jujutsu project's status, diffs and history
+grant spawn:git Runs git to read a git project's status, diffs and history, and git config for the merge driver
+grant spawn:hg Runs hg to read a Mercurial project's status, diffs and history
+grant spawn:svn Runs svn to read a Subversion project's status, diffs and history
+grant spawn:p4 Runs p4 to read a Perforce workspace's status, diffs and history
+grant read_project Reads the design files it compares with their last committed version
+grant write_project Writes the blame file under .schemify and the merge-driver lines in .gitattributes
+grant commands Adds the Source control commands: show, refresh, diff, git.setup, vcs.show and vcs.annotate
+grant network Lets svn and p4 reach your server; git, jj and hg here use only local files
+grant read:P4PORT Names your Perforce server
+grant read:P4USER Names your Perforce user
+grant read:P4CLIENT Names your Perforce workspace
+grant read:P4CONFIG Names the file that holds your Perforce settings
+grant read:P4CHARSET Names your Perforce character set
+release 0.2.0 git https://github.com/Scouren/Version-Control 98678615fe3d17d451ddbb35d6f6c53ca379012f
+grant spawn:jj Runs jj to read a Jujutsu project's status, diffs and history
+grant spawn:git Runs git to read a git project's status, diffs and history, and git config for the merge driver
+grant spawn:hg Runs hg to read a Mercurial project's status, diffs and history
+grant spawn:svn Runs svn to read a Subversion project's status, diffs and history
+grant spawn:p4 Runs p4 to read a Perforce workspace's status, diffs and history
+grant read_project Reads the design files it compares with their last committed version
+grant write_project Writes the blame file under .schemify and the merge-driver lines in .gitattributes
+grant commands Adds the Source control commands: show, refresh, diff, git.setup, vcs.show and vcs.annotate
 release 0.1.0 git https://github.com/Scouren/Version-Control 7e02486978764984744dbb40adbe4a52b3f96e93
 grant spawn:jj Runs jj to read a Jujutsu project's status, diffs and history
 grant spawn:git Runs git to read a git project's status, diffs and history, and git config for the merge driver

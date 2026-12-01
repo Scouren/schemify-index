@@ -4,6 +4,8 @@ kind plugin
 license MIT
 categories dark light high-contrast
 summary 15 themes with 115 colour schemes from spicetify's catalogue; pick one from View, Themes.
-readme
-changelog https://raw.githubusercontent.com/Scouren/Schemify-Themes/ce5f1baba02aa91f08841a3a2a0c48f26cf12d95/CHANGELOG.md
+readme https://raw.githubusercontent.com/Scouren/Schemify-Themes/ef4b909d5dd624a30d1ec31121e6dbe514ba2f73/README.md
+icon https://raw.githubusercontent.com/Scouren/Schemify-Themes/ef4b909d5dd624a30d1ec31121e6dbe514ba2f73/icon.png 2b90dd4fd4ae6f88d00e540032033540f564790bb33ec59425c17bf6263a7229
+changelog https://raw.githubusercontent.com/Scouren/Schemify-Themes/ef4b909d5dd624a30d1ec31121e6dbe514ba2f73/CHANGELOG.md
+release 0.2.0 git https://github.com/Scouren/Schemify-Themes ef4b909d5dd624a30d1ec31121e6dbe514ba2f73
 release 0.1.0 git https://github.com/Scouren/Schemify-Themes ce5f1baba02aa91f08841a3a2a0c48f26cf12d95

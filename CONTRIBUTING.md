@@ -94,6 +94,18 @@ Schemify never checks at startup. Users see **Update** on your package when they
 store, or when they press *Check for updates* in the Packages pane, after Scouren publishes
 the index with your release. Nothing installs on its own.
 
+## Native programs
+
+A simulator or compiler is `kind tool`. After its `release` line come `build <os>-<arch> <url>
+<sha256>` lines (at most 16; `linux`, `macos`, `windows`; `x86_64`, `x86_64_v3`, `x86_64_v4`,
+`aarch64`), then optionally `source <url> <sha256> [program...]`, whose `schemify-build` is run on
+the user's computer: that script always gets a manual review. A listing has at most 32 grants.
+
+## Withdrawing a release
+
+Add a line to the file `revoked` at the root: a wasm release's module sha256 (64 hex digits), or a
+git release's full commit (40). The publish stops on any other line.
+
 ## The checker
 
 `check/check.py` is the check the CI runs; `python3 check/check.py --base origin/main` runs it

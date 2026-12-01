@@ -1,0 +1,10 @@
+entry sim
+publisher scouren
+kind tool
+license Apache-2.0
+categories simulation
+summary A circuit simulator.
+readme
+release 1.2.0 url https://example.org/sim-linux.tar.gz 1111111111111111111111111111111111111111111111111111111111111111
+build linux-x86_64 https://example.org/sim-linux-x86_64.tar.gz 1111111111111111111111111111111111111111111111111111111111111111
+build linux-x86_64 https://example.org/sim-linux-x86_64.tar.gz 2222222222222222222222222222222222222222222222222222222222222222
